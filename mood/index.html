@@ -87,7 +87,10 @@ function play(){
   $("box").replaceChildren(holder);
   const make = () => new YT.Player(holder, {videoId: current[0], host:"https://www.youtube-nocookie.com",
     playerVars:{rel:0, playsinline:1},
-    events:{onStateChange: e => { if (e.data === 0) finish("All done. Phone down, eyes closed?"); }}});
+    events:{onError: () => {
+      // private, removed or not embeddable: hide it and try another
+      store.set([...store.get(), current[0]]); count--; play();
+    }, onStateChange: e => { if (e.data === 0) finish("All done. Phone down, eyes closed?"); }}});
   if (window.YT && YT.Player) make();
   else {
     window.onYouTubeIframeAPIReady = make;
