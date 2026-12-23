@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M. Krishna | Software & Platform Engineer</title>
+<meta name="description" content="Software and platform engineer: Go, Kubernetes, IAM, distributed systems.">
+<style>
+:root{--bg:#fbf7ef;--card:#fff;--ink:#1f2430;--mute:#596070;--accent:#c2410c;--line:#e7decb}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--card:#1d212c;--ink:#eef0f5;--mute:#a7aebd;--accent:#fb923c;--line:#2e3443}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:820px;margin:auto;padding:0 16px 48px}
+header{text-align:center;padding:48px 0 16px}
+svg{width:160px;height:160px}
+h1{font-size:clamp(2rem,7vw,3rem);margin:12px 0 0;line-height:1.2}
+h2{margin:48px 0 4px;font-size:1.5rem}
+h3{margin:0 0 6px;font-size:1.05rem}
+p{margin:8px 0}
+.role{font-weight:600;color:var(--accent)}
+.sub{color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.joke{color:var(--mute);font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.85rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+a.btn{background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;padding:10px 20px;border-radius:99px}
+.card a{color:var(--accent)}
+footer{text-align:center;color:var(--mute);margin-top:48px;font-size:.9rem}
+.card + .card{margin-top:0}
+.stack{display:grid;gap:12px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 200 200" role="img" aria-label="Avatar: a cheerful robot wearing headphones">
+<circle cx="100" cy="100" r="98" fill="#fdba74"/>
+<path d="M45 200c5-40 30-52 55-52s50 12 55 52z" fill="#334155"/>
+<path d="M100 48V28" stroke="#334155" stroke-width="6"/><circle cx="100" cy="26" r="9" fill="#ef4444"/>
+<rect x="52" y="48" width="96" height="96" rx="30" fill="#e2e8f0"/>
+<rect x="65" y="70" width="70" height="44" rx="18" fill="#1e293b"/>
+<circle cx="85" cy="90" r="7" fill="#5eead4"/><circle cx="115" cy="90" r="7" fill="#5eead4"/>
+<path d="M84 126q16 12 32 0" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+<path d="M48 92C38 30 162 30 152 92" fill="none" stroke="#334155" stroke-width="8"/>
+<rect x="36" y="80" width="20" height="38" rx="9" fill="#334155"/><rect x="144" y="80" width="20" height="38" rx="9" fill="#334155"/>
+</svg>
+<h1>M. Krishna</h1>
+<p class="role">Software Development &amp; DevOps Engineer · IAM · Platform · Distributed Systems</p>
+<p>7+ years building Industrial Edge platforms from Bengaluru. I make services talk to each other, then make sure only the <em>right</em> ones are allowed to.</p>
+<div class="btns" id="contact-top"></div>
+</header>
+
+<h2>What I do</h2>
+<p class="sub">Also known as: things I can discuss at length, with diagrams.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><h3>🔐 Identity &amp; Access</h3><p class="joke">"Who are you, and why do you want that?" but in OAuth2.</p><div class="tags"><span>Keycloak</span><span>OAuth2</span><span>OIDC</span><span>JWT</span></div></div>
+<div class="card"><h3>⚙️ Backend</h3><p class="joke">APIs that stay backward compatible, because clients never forget.</p><div class="tags"><span>Golang</span><span>Python</span><span>REST</span></div></div>
+<div class="card"><h3>🚢 Cloud &amp; DevOps</h3><p class="joke">It works on my cluster.</p><div class="tags"><span>Kubernetes</span><span>Helm</span><span>Docker</span><span>AWS</span><span>Terraform</span><span>GitLab CI/CD</span></div></div>
+<div class="card"><h3>🏛️ Architecture</h3><p class="joke">The answer is "it depends". I write down on what.</p><div class="tags"><span>System design</span><span>ADRs</span><span>PoCs</span><span>Reviews</span></div></div>
+</div>
+
+<h2>The character arc</h2>
+<p class="sub">Three seasons so far. Renewed for more.</p>
+<div class="stack">
+<div class="card"><h3>Season 3: Software Developer</h3><ul>
+<li>Helped design the queueing architecture for backup and restore, with worker pools, timeouts and cancellation. Mass restores now wait their turn like civilised requests.</li>
+<li>Built roles, policies and permissions APIs as the authentication service evolved around Keycloak, and helped other teams adopt it.</li>
+<li>Shaped technical decisions through PoCs and trade-off analysis, which is arguing with evidence.</li></ul></div>
+<div class="card"><h3>Season 2: DevOps Engineer</h3><ul>
+<li>Led the move from Jenkins to GitLab CI/CD, with reusable pipeline templates. Became the person you message when the runner is stuck.</li>
+<li>Designed app signing and virus scanning services.</li>
+<li>Automated VEX generation, supported open-source compliance and drove credential rotation. Thrilling stuff, genuinely important.</li></ul></div>
+<div class="card"><h3>Season 1: Test Automation Engineer</h3><ul>
+<li>Built Robot Framework suites and end-to-end test frameworks. Professionally broke things before customers could.</li>
+<li>Designed IAM and platform test coverage and onboarded testing teams.</li></ul></div>
+</div>
+
+<h2>Highlights reel</h2>
+<div class="grid">
+<div class="card"><h3>🌏 India ↔ Germany</h3><p>The only Bangalore-based member of a Germany-led Industrial Edge team, for over six years. Fluent in "Can you hear me?"</p></div>
+<div class="card"><h3>🧭 Trusted advisor</h3><p>Recognised as the go-to for IAM and platform questions. Questions still arriving.</p></div>
+<div class="card"><h3>🎤 Sharing is caring</h3><p>Talks on distributed locks, Redis, ZooKeeper, IAM, Mirrord and GenAI token optimisation. Mentored test engineers moving into development.</p></div>
+</div>
+
+<h2>Currently</h2>
+<div class="card"><h3>📐 SDAT certified</h3><p>Software Design &amp; Architecture Training. No expiry date, so these boxes and arrows are valid forever.</p></div>
+
+<h2>Once upon a time…</h2>
+<p class="sub">…two certifications ruled the land. Then their validity ran out.</p>
+<div class="grid">
+<div class="card"><h3>☁️ AWS Certified Solutions Architect – Associate</h3><p class="joke">Expired. The habit of asking "but what does it cost?" did not.</p><p><a href="https://www.credly.com/badges/be14b814-c97d-4c21-921e-376769f9bc1a/public_url">View the relic on Credly</a></p></div>
+<div class="card"><h3>☸️ CKA: Certified Kubernetes Administrator</h3><p class="joke">Expired. Muscle memory still types <code>kubectl get pods</code>.</p><p><a href="https://www.credly.com/badges/7703dddc-2f06-4c80-90eb-ef76ff331d24/public_url">View the relic on Credly</a></p></div>
+</div>
+
+<h2>Summon me</h2>
+<p>Hiring for platform, backend or IAM work? My API is open and the rate limit is generous.</p>
+<div class="btns" id="contact-bottom"></div>
+<footer>Hand-rolled HTML. No Kubernetes clusters were harmed (or needed) to serve this page.</footer>
+</main>
+<script>
+// Fill these in. An empty value hides that button.
+const CONTACT = {
+  email: "",     // "you@example.com"
+  linkedin: "",  // "https://www.linkedin.com/in/your-handle"
+  github: ""     // "https://github.com/your-username"
+};
+const links = [
+  ["Email me", CONTACT.email && "mailto:" + CONTACT.email],
+  ["LinkedIn", CONTACT.linkedin],
+  ["GitHub", CONTACT.github]
+].filter(l => l[1]);
+for (const id of ["contact-top", "contact-bottom"]) {
+  for (const [text, href] of links) {
+    const a = document.createElement("a");
+    a.className = "btn"; a.href = href; a.textContent = text;
+    document.getElementById(id).append(a);
+  }
+}
+</script>
+</body>
+</html>
