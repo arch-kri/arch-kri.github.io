@@ -36,25 +36,36 @@ footer{text-align:center;color:var(--mute);margin-top:48px;font-size:.9rem}
 <body>
 <main>
 <header>
-<svg viewBox="0 0 200 200" role="img" aria-label="Avatar: a cheerful robot architect with a scrap sack over one shoulder, holding a blueprint">
-<circle cx="100" cy="100" r="98" fill="#fdba74"/>
-<g transform="translate(8 22)">
-<path d="M140 96c34 6 52 42 40 68-9 20-46 22-56 2-10-22 0-50 16-70z" fill="#a16207"/>
-<path d="M132 98l8-14 8 8 10-9-2 17z" fill="#a16207"/><path d="M134 99l23 3" stroke="#422006" stroke-width="5" stroke-linecap="round"/>
-<text x="157" y="157" font-size="30" text-anchor="middle" fill="#fef3c7">&#9851;&#65038;</text>
+<svg viewBox="0 0 200 200" role="img" aria-label="Avatar: a smiling architect with glasses, carrying a scrap sack over one shoulder and a blueprint">
+<defs><clipPath id="av"><circle cx="100" cy="100" r="98"/></clipPath></defs>
+<g clip-path="url(#av)">
+<rect width="200" height="200" fill="#fdba74"/>
+<circle cx="100" cy="92" r="72" fill="#fed7aa"/>
+<!-- sack -->
+<path d="M146 112c-4-8-6-14-4-18l10 6 6-10 6 10 11-3c-1 8-5 13-9 17 28 14 36 52 24 76-10 18-48 20-60 2-13-24-3-66 16-80z" fill="#a8702a"/>
+<path d="M146 112q10 6 20 2" fill="none" stroke="#5b3a12" stroke-width="5" stroke-linecap="round"/>
+<text x="166" y="164" font-size="26" text-anchor="middle" fill="#fef3c7">&#9851;&#65038;</text>
+<!-- body -->
+<path d="M34 200c2-44 28-62 66-62s64 18 66 62z" fill="#0f766e"/>
+<path d="M86 122h28v20q-14 13-28 0z" fill="#b97a50"/>
+<path d="M82 139l18 17 18-17 6 6-14 20-10-9-10 9-14-20z" fill="#f8fafc"/>
+<!-- head -->
+<circle cx="62" cy="90" r="9" fill="#c6865a"/><circle cx="138" cy="90" r="9" fill="#c6865a"/>
+<path d="M63 75c0-28 16-40 37-40s37 12 37 40v14c0 27-19 45-37 45s-37-18-37-45z" fill="#cd8f62"/>
+<path d="M60 84c-9-38 14-60 42-60 30 0 48 22 38 60-3-12-4-19-9-25-19 6-45 2-55-7-9 8-13 18-16 32z" fill="#1f1a1d"/>
+<path d="M74 77q9-5 18 0M108 77q9-5 18 0" fill="none" stroke="#1f1a1d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="83" cy="90" r="3.5" fill="#1f1a1d"/><circle cx="117" cy="90" r="3.5" fill="#1f1a1d"/>
+<g fill="none" stroke="#334155" stroke-width="2.5"><rect x="70" y="80" width="26" height="20" rx="8"/><rect x="104" y="80" width="26" height="20" rx="8"/><path d="M96 88q4-3 8 0M70 87l-8-2M130 87l8-2"/></g>
+<path d="M100 93q-2 11-4 13 4 3 8 0" fill="none" stroke="#a96c44" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M85 114q15 17 30 0z" fill="#fff" stroke="#7c3f2a" stroke-width="2.5" stroke-linejoin="round"/>
+<!-- sack strap and hand -->
+<path d="M152 112Q136 134 130 170" fill="none" stroke="#5b3a12" stroke-width="6" stroke-linecap="round"/>
+<circle cx="132" cy="166" r="11" fill="#cd8f62"/>
+<!-- blueprint -->
+<g transform="rotate(-24 60 172)"><rect x="22" y="160" width="76" height="24" rx="6" fill="#2563eb"/><path d="M32 168h56M32 176h38" stroke="#dbeafe" stroke-width="2"/></g>
+<circle cx="68" cy="178" r="11" fill="#cd8f62"/>
+<path d="M172 52l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff7ed"/>
 </g>
-<path d="M45 200c5-40 30-52 55-52s50 12 55 52z" fill="#334155"/>
-<path d="M100 48V28" stroke="#334155" stroke-width="6"/><circle cx="100" cy="26" r="9" fill="#ef4444"/>
-<rect x="52" y="48" width="96" height="96" rx="30" fill="#e2e8f0"/>
-<rect x="65" y="70" width="70" height="44" rx="18" fill="#1e293b"/>
-<circle cx="85" cy="90" r="7" fill="#5eead4"/><circle cx="115" cy="90" r="7" fill="#5eead4"/>
-<path d="M84 126q16 12 32 0" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
-<path d="M48 92C38 30 162 30 152 92" fill="none" stroke="#334155" stroke-width="8"/>
-<rect x="36" y="80" width="20" height="38" rx="9" fill="#334155"/><rect x="144" y="80" width="20" height="38" rx="9" fill="#334155"/>
-<path d="M152 122Q140 136 122 164" fill="none" stroke="#422006" stroke-width="5" stroke-linecap="round"/><circle cx="123" cy="165" r="9" fill="#e2e8f0"/>
-<g transform="rotate(-28 58 163)"><rect x="24" y="153" width="68" height="20" rx="5" fill="#2563eb"/><path d="M32 159h50M32 167h34" stroke="#dbeafe" stroke-width="2"/></g>
-<circle cx="70" cy="171" r="9" fill="#e2e8f0"/>
-<path d="M172 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff7ed"/>
 </svg>
 <h1>M. Krishna</h1>
 <p class="role">Software Development &amp; DevOps Engineer · IAM · Platform · Distributed Systems</p>
