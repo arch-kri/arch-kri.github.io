@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3 AM Club</title>
+<title>3 AM Bloom Club</title>
 <style>
 body{margin:0;background:#12111a;color:#e9dfcf;font:20px/1.6 system-ui,sans-serif}
 main{max-width:640px;margin:auto;padding:24px 16px}
@@ -19,8 +19,10 @@ a{color:#e8a65d}.note{color:#aaa1b5;font-size:.9rem}
 </head>
 <body>
 <main>
-<h1>🌙 3 AM Club</h1>
+<h1>🌸 3 AM Bloom Club</h1>
+<p class="note">Bloom scrolling, not doom scrolling. No bad news, no comparing, no endless feed.</p>
 <p id="hello"></p>
+<p id="garden" class="note"></p>
 <section id="ask">
 <h2>Right now you seem…</h2>
 <p class="note">Our wild guess from your clock. Tap to correct us.</p>
@@ -34,8 +36,8 @@ a{color:#e8a65d}.note{color:#aaa1b5;font-size:.9rem}
 <h2 id="title"></h2>
 <div id="box"></div>
 <p class="note">Not playing? <a id="yt" target="_blank" rel="noopener">Open it on YouTube</a>.</p>
-<h2>How was that?</h2>
-<div class="row"><button data-r="good">😊 Better</button><button data-r="same">😐 Same</button><button data-r="bad">🙁 Worse</button></div>
+<h2>Did anything bloom?</h2>
+<div class="row"><button data-r="good">🌸 Better</button><button data-r="same">🌱 Same</button><button data-r="bad">🥀 Worse</button></div>
 </section>
 <section id="after" hidden>
 <h2 id="bye"></h2>
@@ -100,10 +102,17 @@ function play(){
 }
 $("go").onclick = () => videos ? play() : alert("The videos didn't load. Please refresh.");
 for (const b of document.querySelectorAll("[data-r]")) b.onclick = () => {
+  if (b.dataset.r === "good") garden(1);
   if (b.dataset.r === "bad") store.set([...store.get(), current[0]]);
-  finish(count >= 3 ? "That's three. Even owls stop somewhere." : "Noted. Now, the sensible choice is on the right.");
+  finish(count >= 3 ? "That's three. Even owls stop somewhere." : (b.dataset.r === "good" ? "A flower for your garden. 🌸" : "Noted.") + " The sensible choice now is Goodnight.");
 };
 $("more").onclick = play;
+function garden(add){
+  let n = 0;
+  try { n = (Number(localStorage.getItem("blooms")) || 0) + add; localStorage.setItem("blooms", n); } catch {}
+  $("garden").textContent = n ? "Your garden: " + "🌸".repeat(Math.min(n, 12)) + (n > 12 ? " +" + (n - 12) : "") : "Your garden is waiting for its first flower. 🌱";
+}
+garden(0);
 $("done").onclick = () => { $("after").hidden = true; $("hello").textContent = "Goodnight. Put the phone face down, a little out of reach. 🌙"; };
 draw();
 fetch("videos.json").then(r => r.json()).then(v => videos = v);
