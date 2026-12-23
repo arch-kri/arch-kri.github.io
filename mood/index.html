@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 AM Club</title>
+<style>
+body{margin:0;background:#12111a;color:#e9dfcf;font:20px/1.6 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px}
+h1{margin:0}h2{font-size:1.15rem;margin:28px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;color:inherit;background:#211f2e;border:2px solid #3a364d;border-radius:14px;padding:12px 16px;min-height:56px;cursor:pointer}
+button[aria-pressed=true],.go{background:#e8a65d;border-color:#e8a65d;color:#1a1208}
+.go{width:100%;margin-top:28px;font-weight:700}
+iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:14px}
+a{color:#e8a65d}.note{color:#aaa1b5;font-size:.9rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>🌙 3 AM Club</h1>
+<p id="hello"></p>
+<section id="ask">
+<h2>Right now you seem…</h2>
+<p class="note">Our wild guess from your clock. Tap to correct us.</p>
+<div class="row" id="now"></div>
+<h2>You'd rather be…</h2>
+<div class="row" id="want"></div>
+<p id="care" class="note" hidden>Heavy nights are easier with a voice. Call someone you trust, or Tele-MANAS on <a href="tel:14416">14416</a> (India, free).</p>
+<button class="go" id="go">Show me one video</button>
+</section>
+<section id="watch" hidden>
+<h2 id="title"></h2>
+<div id="box"></div>
+<p class="note">Not playing? <a id="yt" target="_blank" rel="noopener">Open it on YouTube</a>.</p>
+<h2>How was that?</h2>
+<div class="row"><button data-r="good">😊 Better</button><button data-r="same">😐 Same</button><button data-r="bad">🙁 Worse</button></div>
+</section>
+<section id="after" hidden>
+<h2 id="bye"></h2>
+<div class="row"><button id="more">One more</button><button id="done">Goodnight 😴</button></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const NOW = {awake:"🦉 Wide awake", worried:"🌀 Overthinking", lonely:"🫖 A bit lonely", low:"🌧️ Low", bored:"🥱 Bored", fine:"🙂 Fine"};
+const WANT = {sleepy:"😴 Sleepy again", calm:"🍃 Calm", smiley:"😄 Smiling", nostalgic:"📻 Nostalgic"};
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem("hidden3am")) || [] } catch { return [] } },
+  set(v){ try { localStorage.setItem("hidden3am", JSON.stringify(v)) } catch {} }
+};
+const hour = new Date().getHours();
+const night = hour >= 22 || hour < 6;
+let now = night ? "awake" : hour < 12 ? "fine" : hour < 17 ? "bored" : "fine";
+let want = night ? "sleepy" : "smiley";
+let videos, current, count = 0, seen = [];
+const time = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+$("hello").textContent = night
+  ? `It's ${time}. The crows are asleep. The neighbours are asleep. And here you are.`
+  : `It's ${time}. A suspiciously sensible hour. Welcome anyway.`;
+function chips(id, items, picked, choose){
+  $(id).replaceChildren(...Object.entries(items).map(([key,label]) => {
+    const b = document.createElement("button");
+    b.textContent = label; b.setAttribute("aria-pressed", key === picked);
+    b.onclick = () => { choose(key); draw(); };
+    return b;
+  }));
+}
+function draw(){
+  chips("now", NOW, now, k => now = k);
+  chips("want", WANT, want, k => want = k);
+  $("care").hidden = !(now === "low" || now === "lonely");
+}
+function show(id){ for (const s of ["ask","watch","after"]) $(s).hidden = s !== id; }
+function finish(msg){ $("box").replaceChildren(); $("bye").textContent = msg; $("more").hidden = count >= 3; show("after"); }
+function play(){
+  const hidden = store.get();
+  let pool = videos[want].filter(v => !hidden.includes(v[0]) && !seen.includes(v[0]));
+  if (!pool.length) return finish("That's the whole shelf. The pillow is next.");
+  current = pool[Math.floor(Math.random() * pool.length)];
+  seen.push(current[0]); count++;
+  show("watch");
+  $("title").textContent = current[1];
+  $("yt").href = "https://www.youtube.com/watch?v=" + current[0];
+  const holder = document.createElement("div");
+  $("box").replaceChildren(holder);
+  const make = () => new YT.Player(holder, {videoId: current[0], host:"https://www.youtube-nocookie.com",
+    playerVars:{rel:0, playsinline:1},
+    events:{onStateChange: e => { if (e.data === 0) finish("All done. Phone down, eyes closed?"); }}});
+  if (window.YT && YT.Player) make();
+  else {
+    window.onYouTubeIframeAPIReady = make;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api"; document.body.append(s);
+  }
+}
+$("go").onclick = () => videos ? play() : alert("The videos didn't load. Please refresh.");
+for (const b of document.querySelectorAll("[data-r]")) b.onclick = () => {
+  if (b.dataset.r === "bad") store.set([...store.get(), current[0]]);
+  finish(count >= 3 ? "That's three. Even owls stop somewhere." : "Noted. Now, the sensible choice is on the right.");
+};
+$("more").onclick = play;
+$("done").onclick = () => { $("after").hidden = true; $("hello").textContent = "Goodnight. Put the phone face down, a little out of reach. 🌙"; };
+draw();
+fetch("videos.json").then(r => r.json()).then(v => videos = v);
+</script>
+</body>
+</html>
